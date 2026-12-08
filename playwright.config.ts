@@ -42,7 +42,8 @@ export default defineConfig({
         ['html', { open: 'never' }],
         ['list'],
         ['allure-playwright', { resultsDir: 'allure-results' }],
-     ],
+        ['junit', { outputFile: 'reports/junit-results.xml' }],
+    ],
 
     use: {
         // Base URL to use in actions like `await page.goto('/')`.
