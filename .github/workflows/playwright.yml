@@ -12,6 +12,10 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: read # check out the code
+  checks: write # publish the test summary as a check
+
 jobs:
   gate:
     runs-on: ubuntu-latest
@@ -26,12 +30,28 @@ jobs:
       - run: npm run check
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm run test:gate
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: gate-report
           path: playwright-report/
           retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gate-junit
+          path: reports/junit-results.xml
+          retention-days: 14
+
+      - name: Test summary
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: Playwright tests (gate)
+          path: reports/junit-results.xml
+          reporter: java-junit
 
   users:
     if: github.event_name == 'workflow_dispatch' && inputs.run_users
@@ -47,9 +67,25 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:users
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: users-report
           path: playwright-report/
           retention-days: 14
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: users-junit
+          path: reports/junit-results.xml
+          retention-days: 14
+
+      - name: Test summary
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: Playwright tests (defect runs)
+          path: reports/junit-results.xml
+          reporter: java-junit
