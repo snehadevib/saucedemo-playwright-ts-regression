@@ -5,3 +5,6 @@ blob-report/
 playwright/.cache/
 playwright/.auth/
 package-lock.json
+allure-results
+allure-report
+reports

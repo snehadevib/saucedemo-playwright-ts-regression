@@ -12,6 +12,9 @@ export default tseslint.config(
             'test-results/',
             'blob-report/',
             'playwright/.cache/',
+            'allure-results/',
+            'allure-report/',
+            'reports/',
         ],
     },
 
