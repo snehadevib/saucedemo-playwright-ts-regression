@@ -37,8 +37,12 @@ export default defineConfig({
     // each single page load is judged separately (test-data/performance.ts).
     timeout: 60_000,
 
-    // HTML report + readable console output
-    reporter: [['html', { open: 'never' }], ['list']],
+    // HTML report (required), readable console output, and Allure raw results
+    reporter: [
+        ['html', { open: 'never' }],
+        ['list'],
+        ['allure-playwright', { resultsDir: 'allure-results' }],
+     ],
 
     use: {
         // Base URL to use in actions like `await page.goto('/')`.
